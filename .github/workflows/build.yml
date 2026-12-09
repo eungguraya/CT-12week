@@ -1,1 +1,28 @@
+name: Build Windows EXE
 
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: install
+        run: pip install pygame pyinstaller
+
+      - name: build
+        run: pyinstaller --onefile --windowed --add-data "img1.png;." --add-data "img2.png;." shooting_game.py
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shooting_game_windows
+          path: dist/shooting_game.exe
+        
